@@ -3,6 +3,7 @@
 library;
 
 export 'src/api_routes.dart';
+export 'src/models/activity.dart';
 export 'src/models/api_message.dart';
 export 'src/models/auth.dart';
 export 'src/models/project.dart';

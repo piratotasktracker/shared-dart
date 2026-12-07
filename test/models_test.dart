@@ -70,6 +70,34 @@ void main() {
     });
   });
 
+  group('Activity', () {
+    final json = {
+      'id': '42',
+      'type': 'task_assigned',
+      'projectId': 'p1',
+      'taskId': 't1',
+      'actor': _user,
+      'details': {'taskName': 'Land', 'fromId': null, 'from': null, 'toId': 'u1', 'to': 'Ann'},
+      'created_at': '2026-01-01T00:00:00.000Z',
+    };
+
+    test('round trips', () => expect(Activity.fromJson(json).toJson(), json));
+
+    test('exposes details', () {
+      final activity = Activity.fromJson(json);
+      expect(activity.type, ActivityType.taskAssigned);
+      expect(activity.taskName, 'Land');
+      expect(activity.to, 'Ann');
+      expect(activity.from, isNull);
+    });
+
+    test('unknown types and deleted actors parse', () {
+      final activity = Activity.fromJson({...json, 'type': 'something_new', 'actor': null});
+      expect(activity.type, ActivityType.unknown);
+      expect(activity.actor, isNull);
+    });
+  });
+
   group('Role', () {
     final json = {
       'id': 'r1',

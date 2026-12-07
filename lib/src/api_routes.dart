@@ -13,6 +13,8 @@ abstract final class ApiRoutes {
   static const tasks = '/tasks';
   static const myTasks = '/tasks/me';
   static const task = '/tasks/<id>';
+  static const activity = '/activity';
+  static const projectActivity = '/projects/<id>/activity';
   static const roles = '/roles';
   static const role = '/roles/<id>';
 
@@ -21,4 +23,14 @@ abstract final class ApiRoutes {
   static String tasksOfProject(String projectId) => '/projects/$projectId/tasks/';
   static String taskById(String id) => '/tasks/$id';
   static String roleById(String id) => '/roles/$id';
+  static String activityOfProject(String projectId) => '/projects/$projectId/activity';
+}
+
+/// Query parameters of the activity feeds: page size and the id of the last
+/// entry already shown, to load older entries.
+abstract final class ActivityQuery {
+  static const limit = 'limit';
+  static const before = 'before';
+  static const defaultLimit = 30;
+  static const maxLimit = 100;
 }
