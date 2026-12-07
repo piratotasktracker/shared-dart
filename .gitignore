@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+.DS_Store
+pubspec.lock
+
+# Claude Code tooling
+AGENTS.md
+CLAUDE.md
+.claude/
