@@ -1,6 +1,6 @@
 name: task_tracker_shared
 description: API contract shared by the task tracker backend and Flutter client.
-version: 0.2.0
+version: 0.3.0
 publish_to: none
 
 environment:

@@ -63,7 +63,8 @@ class Activity {
   String? get memberId => details['memberId'] as String?;
   String? get memberName => details['memberName'] as String?;
 
-  /// Comment text for [ActivityType.commentAdded].
+  /// Comment id and text for [ActivityType.commentAdded].
+  String? get commentId => details['commentId'] as String?;
   String? get text => details['text'] as String?;
 
   /// Changed field names for [ActivityType.taskUpdated] and [ActivityType.projectUpdated].

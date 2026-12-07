@@ -13,6 +13,8 @@ abstract final class ApiRoutes {
   static const tasks = '/tasks';
   static const myTasks = '/tasks/me';
   static const task = '/tasks/<id>';
+  static const taskComments = '/tasks/<id>/comments';
+  static const taskComment = '/tasks/<id>/comments/<commentId>';
   static const activity = '/activity';
   static const projectActivity = '/projects/<id>/activity';
   static const roles = '/roles';
@@ -22,6 +24,8 @@ abstract final class ApiRoutes {
   static String projectById(String id) => '/projects/$id';
   static String tasksOfProject(String projectId) => '/projects/$projectId/tasks/';
   static String taskById(String id) => '/tasks/$id';
+  static String commentsOfTask(String taskId) => '/tasks/$taskId/comments';
+  static String commentById(String taskId, String commentId) => '/tasks/$taskId/comments/$commentId';
   static String roleById(String id) => '/roles/$id';
   static String activityOfProject(String projectId) => '/projects/$projectId/activity';
 }

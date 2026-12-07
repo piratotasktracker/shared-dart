@@ -52,6 +52,11 @@ void main() {
         },
         (j) => TaskRequest.fromJson(j).toJson(),
       ),
+      'CommentRequest': ({'text': 'Done'}, (j) => CommentRequest.fromJson(j).toJson()),
+      'Comment': (
+        {'id': 'c1', 'taskId': 't1', 'text': 'Done', 'created_at': '2026-01-01T00:00:00.000Z', 'author': _user},
+        (j) => Comment.fromJson(j).toJson(),
+      ),
       'TaskSummary': (_summary, (j) => TaskSummary.fromJson(j).toJson()),
       'Task': (
         {
